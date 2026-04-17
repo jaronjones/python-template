@@ -34,6 +34,7 @@ class Config:
 
     http: HTTPConfig
     log: LogConfig
+    csrf_secret: str
 
 
 def load() -> Config:
@@ -58,6 +59,7 @@ def load() -> Config:
             level=_env_str("LOG_LEVEL", "info"),
             dev_mode=dev_mode,
         ),
+        csrf_secret=_env_str("CSRF_SECRET", "change-me-before-deploying"),
     )
     _validate(cfg)
     return cfg
