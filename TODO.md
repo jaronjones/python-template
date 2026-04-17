@@ -8,14 +8,14 @@
 
 ## High
 
-- [ ] Wire `Config` into `create_app()` via Litestar dependency injection — handlers currently have no way to access configuration.
-- [ ] Replace flat handler registration in `app.py` with Litestar `Router` composition. Fix API versioning to use `Router(path="/api/v1", ...)` with relative handler paths instead of hardcoded full paths.
-- [ ] Sanitize branch name and `BUILD_NUMBER` in `generate_version.py` before writing into Python source — unsanitized input is a code injection vector.
+- [x] Wire `Config` into `create_app()` via Litestar dependency injection — handlers currently have no way to access configuration.
+- [x] Replace flat handler registration in `app.py` with Litestar `Router` composition. Fix API versioning to use `Router(path="/api/v1", ...)` with relative handler paths instead of hardcoded full paths.
+- [x] Sanitize branch name and `BUILD_NUMBER` in `generate_version.py` before writing into Python source — unsanitized input is a code injection vector.
 - [ ] Rewrite `README.md` — it describes a stdlib `http.server` project with no frameworks, references nonexistent `HTTP_READ_TIMEOUT` / `HTTP_SHUTDOWN_TIMEOUT` env vars.
 - [ ] Add `CLAUDE.md` with setup commands (`uv sync`), run/test/lint commands, architecture summary, conventions, and how to add new routes.
-- [ ] Add CORS configuration (`CORSConfig`) to the Litestar app.
-- [ ] Add CSRF protection (`CSRFConfig`) — the app serves HTML and uses HTMX.
-- [ ] Verify `litestar.contrib.jinja` import path — may be deprecated in favor of `litestar.plugins.jinja` in recent Litestar 2.x releases.
+- [x] Add CORS configuration (`CORSConfig`) to the Litestar app.
+- [x] Add CSRF protection (`CSRFConfig`) — the app serves HTML and uses HTMX.
+- [x] Verify `litestar.contrib.jinja` import path — may be deprecated in favor of `litestar.plugins.jinja` in recent Litestar 2.x releases.
 
 ## Medium
 

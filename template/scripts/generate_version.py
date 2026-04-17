@@ -7,6 +7,7 @@ version to stdout on success.
 """
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,14 +25,21 @@ def _git(*args: str) -> str:
         sys.exit(1)
 
 
+_SAFE_RE = re.compile(r"[^a-zA-Z0-9._\-/+]")
+
+
+def _sanitize(value: str) -> str:
+    return _SAFE_RE.sub("_", value)
+
+
 def main() -> None:
-    branch = _git("rev-parse", "--abbrev-ref", "HEAD")
+    branch = _sanitize(_git("rev-parse", "--abbrev-ref", "HEAD"))
     sha = _git("rev-parse", "--short", "HEAD")
 
     version = f"{branch}-{sha}"
     build_number = os.environ.get("BUILD_NUMBER")
     if build_number:
-        version = f"{version}-{build_number}"
+        version = f"{version}-{_sanitize(build_number)}"
 
     target = Path("src/{{ project_slug }}/version.py")
     target.parent.mkdir(parents=True, exist_ok=True)
