@@ -1,0 +1,16 @@
+_subdirectory: template
+_templates_suffix: ""
+
+project_name:
+  type: str
+  help: The name of your project (e.g. my-service)
+
+project_slug:
+  type: str
+  help: Python package name — snake_case (e.g. my_service)
+  default: "{{ project_name | replace('-', '_') | lower }}"
+
+description:
+  type: str
+  help: A short description of the project
+  default: ""

@@ -1,0 +1,21 @@
+{% raw %}{% extends "base.html" %}{% endraw %}
+
+{% raw %}{% block content %}{% endraw %}
+<div class="hero py-12">
+  <div class="hero-content text-center">
+    <div class="max-w-md">
+      <h1 class="text-5xl font-bold">{{ project_name }}</h1>
+      <p class="py-6">{{ description }}</p>
+      <button
+        class="btn btn-primary"
+        hx-get="/health"
+        hx-target="#health-result"
+        hx-swap="innerHTML"
+      >
+        Check Health
+      </button>
+      <div id="health-result" class="mt-4"></div>
+    </div>
+  </div>
+</div>
+{% raw %}{% endblock %}{% endraw %}
